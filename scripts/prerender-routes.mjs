@@ -106,6 +106,11 @@ function setBody(html, route) {
       'id="profitCalcView" style="display: none;"',
       'id="profitCalcView" style="display: block;"'
     ]);
+  } else if (route === 'shopify-price-calculator') {
+    swaps.push([
+      'id="shopifyCalcView" style="display: none;"',
+      'id="shopifyCalcView" style="display: block;"'
+    ]);
   } else if (INFO_KEYS.includes(route)) {
     swaps.push([
       'id="infoPageView" style="display: none;"></div>',
@@ -138,7 +143,8 @@ function setBody(html, route) {
     ['<h1 class="sb-label-hero-title"', '<h2 class="sb-label-hero-title"'],
     ['<h1 class="sb-meesho-hero-title"', '<h2 class="sb-meesho-hero-title"'],
     ['<h1 class="sb-login-title"', '<h2 class="sb-login-title"'],
-    ['<h1>Business Dashboard</h1>', '<h2>Business Dashboard</h2>']
+    ['<h1>Business Dashboard</h1>', '<h2>Business Dashboard</h2>'],
+    ['<h1 class="info-hero-title">Shopify Product Price Calculator', '<h2 class="info-hero-title">Shopify Product Price Calculator']
   ];
   const HERO_KEEP = {
     home: 0,
@@ -147,7 +153,8 @@ function setBody(html, route) {
     'labels/meesho': 3,
     'labels/flipkart': 3,
     login: 4,
-    dashboard: 5
+    dashboard: 5,
+    'shopify-price-calculator': 6
   };
   const keptHero = HERO_KEEP[route];
   HERO_DEMOTIONS.forEach(([from, to], idx) => {

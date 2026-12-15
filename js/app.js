@@ -8,6 +8,7 @@ import { calculateAnalytics, formatCurrency } from './analytics.js';
 import { skuManager } from './skuManager.js';
 import { sessionManager } from './sessionManager.js';
 import { initLabelSorter, mountLabelSorter } from './labelSorter.js';
+import { initShopifyCalculator, mountShopifyCalculator, refreshShopifyCalculatorUserContext, refreshShopifySkuPresets } from './shopifyCalculator.js';
 import { initLandingPage, navigateTo } from './landing.js';
 import { initBottomSheetPan } from './bottomSheetPan.js';
 import { fetchMe, initOtpFlow, authHeaders, logout, updateAuthUI, openProfileModal, setupProfileModal, authState, onAuthChange } from './auth.js';
@@ -86,6 +87,7 @@ async function init() {
   // 2. Route immediately from the URL (localStorage token guard) so a
   //    /dashboard reload never flashes the public website
   initLabelSorter();
+  initShopifyCalculator();
   initLandingPage();
 
   // 3. Restore auth session (checks JWT token with server)
@@ -124,6 +126,7 @@ async function init() {
         await sessionManager.fetchSessions();
         updateSessionNavBadge();
         updateActiveSessionBadge(sessionManager.getActiveSessionName());
+        refreshShopifyCalculatorUserContext();
       } else {
         // Logged out: reset data locally without making backend API calls
         skuManager.groups = [];
@@ -136,6 +139,7 @@ async function init() {
         updateSkuNavBadge();
         updateSessionNavBadge();
         updateActiveSessionBadge(null);
+        refreshShopifyCalculatorUserContext();
       }
     } catch (e) {
       console.warn('[App] Error handling per-user data on auth change:', e);
@@ -180,6 +184,7 @@ async function init() {
   skuManager.onChange(() => {
     updateSkuNavBadge();
     refreshSkuManager();
+    refreshShopifySkuPresets();
     if (state.allOrders.length > 0) {
       recalculate();
     }
@@ -214,6 +219,13 @@ function setupNavigation() {
       mountLabelSorter('dashboard');
       state.currentSection = 'labelSorter';
       switchSection('labelSorterSection');
+      return;
+    }
+    if (sectionId === 'shopifyCalculator') {
+      mountShopifyCalculator('dashboard');
+      refreshShopifySkuPresets();
+      state.currentSection = 'shopifyCalculator';
+      switchSection('shopifyCalcSection');
       return;
     }
     state.currentSection = sectionId;
@@ -722,6 +734,14 @@ function setupSessionHandlers() {
     mountLabelSorter('dashboard');
     state.currentSection = 'labelSorter';
     switchSection('labelSorterSection');
+  });
+
+  // Welcome Hero Shopify Price Calculator
+  document.getElementById('welcomeShopifyCalcBtn')?.addEventListener('click', () => {
+    mountShopifyCalculator('dashboard');
+    refreshShopifySkuPresets();
+    state.currentSection = 'shopifyCalculator';
+    switchSection('shopifyCalcSection');
   });
 
   // Header Active Session Pill -> Click to view/edit active session details

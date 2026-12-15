@@ -25,6 +25,7 @@
     { "source": "/disclaimer", "destination": "/disclaimer/index.html" },
     { "source": "/login", "destination": "/login/index.html" },
     { "source": "/dashboard", "destination": "/dashboard/index.html" },
+    { "source": "/shopify-price-calculator", "destination": "/shopify-price-calculator/index.html" },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"

@@ -930,6 +930,33 @@
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════════════
+         SHOPIFY PRODUCT PRICE CALCULATOR (STANDALONE PUBLIC VIEW)
+         ══════════════════════════════════════════════════════════════════════ -->
+    <div class="sb-info-view" id="shopifyCalcView" style="display: none;">
+      <div class="info-hero-banner">
+        <div class="info-hero-container">
+          <div class="info-pill-badge">
+            <span>🛍️</span>
+            <span>Shopify + Razorpay Pricing Tool</span>
+          </div>
+          <h1 class="info-hero-title">Shopify Product Price Calculator – GST, Razorpay &amp; Profit</h1>
+          <p class="info-hero-subtitle">Enter your product raw cost and GST to calculate the exact final selling price to list on Shopify — including target profit, ads, delivery, Razorpay fees, Shopify Basic fees, and GST breakdowns.</p>
+          <div class="info-meta-chips">
+            <div class="info-meta-chip"><strong>Razorpay:</strong> <span>2.5% + 18% GST</span></div>
+            <div class="info-meta-chip"><strong>Shopify Basic:</strong> <span>2% + 18% GST</span></div>
+            <div class="info-meta-chip"><strong>Editable Defaults:</strong> <span>Saved locally</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-body-container" style="max-width: 1200px;">
+        <div class="shopify-public-shell" id="publicShopifyCalcMount">
+          <!-- #shopifyCalcRoot mounts here when accessed via public route -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
          AUTHENTICATION / LOGIN VIEW (SellerBox Style)
          ══════════════════════════════════════════════════════════════════════ -->
     <div class="sb-login-page" id="loginView" style="display: none; flex-direction: column;">
@@ -1789,6 +1816,7 @@
               <li><a href="/login" data-sb-route="login" id="sbFooterLoginLink">Login / Sign In</a></li>
               <li><a href="/labels/meesho" data-sb-route="label-sort">Shipping Label Sorter</a></li>
               <li><a href="/meesho-profit-calculator" data-sb-route="meesho-profit-calculator">Meesho Profit Calculator</a></li>
+              <li><a href="/shopify-price-calculator" data-sb-route="shopify-price-calculator">Shopify Price Calculator</a></li>
               <li><a href="/dashboard" data-sb-route="dashboard">Full Business Dashboard</a></li>
               <li><a href="#faq">Frequently Asked Questions</a></li>
             </ul>
@@ -1877,6 +1905,11 @@
         <div class="nav-item" data-section="labelSorter">
           <span class="nav-icon">🏷️</span>
           <span class="nav-label">Label Sort & Print</span>
+        </div>
+
+        <div class="nav-item" data-section="shopifyCalculator">
+          <span class="nav-icon">🛍️</span>
+          <span class="nav-label">Shopify Price Calc</span>
         </div>
       </nav>
 
@@ -1999,6 +2032,30 @@
                 </div>
                 <button class="btn btn-secondary welcome-action-btn" id="welcomeLabelSortBtn" type="button">
                   Open Label Sorter
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="welcome-action-card" id="welcomeCardShopifyCalc">
+                <div class="welcome-action-card-top">
+                  <div class="welcome-card-icon" style="background: rgba(16, 185, 129, 0.12); color: #059669;">🛍️</div>
+                  <span class="welcome-card-chip">Pricing Tool</span>
+                </div>
+                <div class="welcome-card-body">
+                  <h3>Shopify Price Calculator</h3>
+                  <p>Enter product raw cost &amp; GST to find the exact Shopify selling price covering target profit, ads, delivery, Razorpay, and Shopify fees.</p>
+                  <div class="welcome-card-tags">
+                    <span>Product GST</span>
+                    <span>Razorpay 2.95%</span>
+                    <span>Shopify 2.36%</span>
+                    <span>Fee Breakdown</span>
+                  </div>
+                </div>
+                <button class="btn btn-secondary welcome-action-btn" id="welcomeShopifyCalcBtn" type="button">
+                  Open Price Calculator
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M5 12h14"></path>
                     <path d="m12 5 7 7-7 7"></path>
@@ -2484,6 +2541,20 @@
 
         <div class="dashboard-label-sorter-container" id="dashboardLabelSorterMount">
           <!-- #labelSorter dynamically mounts here when accessed inside the dashboard -->
+        </div>
+      </section>
+
+      <!-- ══ Shopify Product Price Calculator Section ══ -->
+      <section id="shopifyCalcSection" class="section">
+        <div class="page-header">
+          <div>
+            <h2>🛍️ Shopify Product Price Calculator</h2>
+            <p class="subtitle">Calculate exact Shopify listing price from product raw cost, GST, ads, delivery, Razorpay &amp; Shopify Basic fees</p>
+          </div>
+        </div>
+
+        <div id="dashboardShopifyCalcMount">
+          <div id="shopifyCalcRoot"></div>
         </div>
       </section>
 

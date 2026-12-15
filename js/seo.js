@@ -32,10 +32,6 @@ export const ROUTE_META = {
       ['Home', '/'],
       ['Meesho Profit Calculator', null]
     ],
-    breadcrumb: [
-      ['Home', '/'],
-      ['Meesho Profit Calculator', null]
-    ],
     schemas: [
       {
         '@type': 'SoftwareApplication',
@@ -86,6 +82,15 @@ export const ROUTE_META = {
           }
         ]
       }
+    ]
+  },
+  'shopify-price-calculator': {
+    title: `Shopify Product Price Calculator – GST, Razorpay & Profit${titleSuffix()}`,
+    description: 'Calculate your exact Shopify selling price from raw product cost, GST, target profit, ads, delivery, Razorpay fees, and Shopify Basic transaction charges.',
+    path: '/shopify-price-calculator',
+    breadcrumb: [
+      ['Home', '/'],
+      ['Shopify Price Calculator', null]
     ]
   },
   'labels/meesho': {

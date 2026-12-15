@@ -6,6 +6,7 @@
 import { renderInfoPage, INFO_PAGES } from './infoPages.js';
 import { buildBlogIndexHtml, buildBlogPostHtml, BLOG_POSTS } from './blog.js';
 import { mountLabelSorter, setMarketplace, resetForMarketplaceSwitch } from './labelSorter.js';
+import { mountShopifyCalculator } from './shopifyCalculator.js';
 import { initMotionPrimitives } from './motionPrimitives.js';
 import { applySeo } from './seo.js';
 
@@ -372,6 +373,7 @@ export function navigateTo(route, { pushState: doPush = true } = {}) {
   const labelCropView = document.getElementById('labelCropView');
   const labelCropMeeshoView = document.getElementById('labelCropMeeshoView');
   const profitCalcView = document.getElementById('profitCalcView');
+  const shopifyCalcView = document.getElementById('shopifyCalcView');
   const blogView = document.getElementById('blogView');
   const footer = document.querySelector('.sb-footer');
 
@@ -385,8 +387,9 @@ export function navigateTo(route, { pushState: doPush = true } = {}) {
     closeMobileDrawer();
   }
 
-  // Blog view is opt-in: hide it by default on every navigation
+  // Blog & Shopify Calc views are opt-in: hide by default on every navigation
   if (blogView) blogView.style.display = 'none';
+  if (shopifyCalcView) shopifyCalcView.style.display = 'none';
 
   // Normalize info page routes
   const infoMap = {
@@ -513,6 +516,21 @@ export function navigateTo(route, { pushState: doPush = true } = {}) {
     if (footer) footer.style.display = 'block';
     appLayout.style.display = 'none';
     pushCleanUrl('/meesho-profit-calculator');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else if (route === 'shopify-price-calculator' || route === 'shopify-calculator') {
+    // Standalone Shopify Product Price Calculator page (public)
+    mountShopifyCalculator('public');
+    if (publicSite) publicSite.style.display = 'block';
+    landingView.style.display = 'none';
+    if (infoPageView) infoPageView.style.display = 'none';
+    if (loginView) loginView.style.display = 'none';
+    if (labelCropView) labelCropView.style.display = 'none';
+    if (labelCropMeeshoView) labelCropMeeshoView.style.display = 'none';
+    if (profitCalcView) profitCalcView.style.display = 'none';
+    if (shopifyCalcView) shopifyCalcView.style.display = 'block';
+    if (footer) footer.style.display = 'block';
+    appLayout.style.display = 'none';
+    pushCleanUrl('/shopify-price-calculator');
     window.scrollTo({ top: 0, behavior: 'instant' });
   } else if (route === 'blog' || route.startsWith('blog/')) {
     // Blog index and blog posts (public, SEO)
@@ -675,6 +693,8 @@ function handlePathname() {
     }
   } else if (path === '/meesho-profit-calculator' || path === '/profit-calculator') {
     navigateTo('meesho-profit-calculator', { pushState: false });
+  } else if (path === '/shopify-price-calculator' || path === '/shopify-calculator') {
+    navigateTo('shopify-price-calculator', { pushState: false });
   } else if (path === '/blog') {
     navigateTo('blog', { pushState: false });
   } else if (path.startsWith('/blog/')) {
